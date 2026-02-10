@@ -22,7 +22,7 @@ const App = () => {
   ]);
 
   function fetchNotes() {
-    axios.get("http://localhost:3000/api/notes").then((res) => {
+    axios.get("https://first-backend-deploy-notes-2.onrender.com/api/notes").then((res) => {
       console.log(res.data);
       setnotes(res.data.notes);
     });
@@ -35,7 +35,7 @@ const App = () => {
     console.log(title.value, desc.value);
 
     axios
-      .post("http://localhost:3000/api/notes", {
+      .post("https://first-backend-deploy-notes-2.onrender.com/api/notes", {
         title: title.value,
         desc: desc.value,
       })
@@ -47,7 +47,7 @@ const App = () => {
 
   function handleDelete(id) {
     console.log(id);
-    axios.delete(`http://localhost:3000/api/notes/${id}`).then((res) => {
+    axios.delete(`https://first-backend-deploy-notes-2.onrender.com/api/notes/${id}`).then((res) => {
       console.log(res.data);
       fetchNotes();
     });
@@ -59,7 +59,7 @@ const App = () => {
     // console.log(id);
     // console.log(desc);
     axios
-      .patch(`http://localhost:3000/api/notes/${id}`, {
+      .patch(`https://first-backend-deploy-notes-2.onrender.com/api/notes/${id}`, {
         desc: desc.value,
       })
       .then((res) => {
